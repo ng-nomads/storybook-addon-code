@@ -1,0 +1,78 @@
+{
+  "name": "@ng-nomads/storybook-addon-code",
+  "version": "0.1.1",
+  "description": "A Storybook panel that shows the HTML, TS and SCSS of the current story, with a copy button per file, and the same tabs for your docs pages.",
+  "keywords": [
+    "storybook-addon",
+    "code",
+    "source",
+    "snippet",
+    "angular",
+    "panel"
+  ],
+  "homepage": "https://github.com/ng-nomads/storybook-addon-code#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ng-nomads/storybook-addon-code.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ng-nomads/storybook-addon-code/issues"
+  },
+  "license": "MIT",
+  "author": "ng-nomads",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./manager": "./dist/manager.js",
+    "./preview": {
+      "types": "./dist/preview.d.ts",
+      "default": "./dist/preview.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/**/*",
+    "static/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "check": "tsc --noEmit",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "dependencies": {
+    "@storybook/icons": "^2.1.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "storybook": "^9.0.0 || ^10.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "storybook": "^10.4.6",
+    "tsup": "^8.0.0",
+    "typescript": "^5.6.0"
+  },
+  "storybook": {
+    "displayName": "Code",
+    "icon": "https://unpkg.com/@ng-nomads/storybook-addon-code/static/icon.png",
+    "supportedFrameworks": [
+      "angular",
+      "react",
+      "vue",
+      "web-components",
+      "html",
+      "svelte",
+      "preact",
+      "ember"
+    ]
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
