@@ -6,7 +6,7 @@
 import React from 'react';
 import { CheckIcon, CopyIcon } from '@storybook/icons';
 import { createCopyToClipboardFunction, SyntaxHighlighter } from 'storybook/internal/components';
-import { styled } from 'storybook/theming';
+import { styled } from 'storybook/theming/emotion';
 
 import { CODE_TABS, type CodeFile, type CodeFiles } from './constants';
 

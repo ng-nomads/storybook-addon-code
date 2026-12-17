@@ -2,7 +2,7 @@
 
 A Storybook addon that shows the **HTML, TS and SCSS** of the current story in a "Code" panel next to Controls, with a copy button per file. The panel follows the controls, so a Playground story always shows the code that matches what is on screen. The same tabs can be rendered on your docs pages.
 
-Works with Storybook 9 and 10, any framework. Written for Angular libraries, where a sample is a template, a component class and a stylesheet rather than one JSX snippet.
+Works with Storybook 11, any framework. For Storybook 9 or 10, use version 0.1. Written for Angular libraries, where a sample is a template, a component class and a stylesheet rather than one JSX snippet.
 
 ## Install
 
