@@ -1,7 +1,7 @@
 {
   "name": "@ng-nomads/storybook-addon-code",
   "version": "0.2.0",
-  "description": "A Storybook panel that shows the HTML, TS and SCSS of the current story, with a copy button per file, and the same tabs for your docs pages.",
+  "description": "Show the HTML, TypeScript and SCSS of each Storybook story, with a copy button.",
   "keywords": [
     "storybook-addon",
     "code",
