@@ -1,24 +1,43 @@
 # @ng-nomads/storybook-addon-code
 
-A Storybook addon that shows the **HTML, TS and SCSS** of the current story in a "Code" panel next to Controls, with a copy button per file. The panel follows the controls, so a Playground story always shows the code that matches what is on screen. The same tabs can be rendered on your docs pages.
+A Storybook addon that shows the HTML, TS and SCSS of each story in a "Code" panel, with a copy button, for developers who document Angular (or other) component libraries.
 
-Works with Storybook 11, any framework. For Storybook 9 or 10, use version 0.1. Written for Angular libraries, where a sample is a template, a component class and a stylesheet rather than one JSX snippet.
+Site: [storybook-addon-code.ngnomads.dev](https://storybook-addon-code.ngnomads.dev)
 
-## Install
+## Quick start
 
-```sh
-npm install --save-dev @ng-nomads/storybook-addon-code
-```
+1. Install: `npm install --save-dev @ng-nomads/storybook-addon-code`
+2. Register it in `.storybook/main.ts`:
 
-`.storybook/main.ts`:
+   ```ts
+   const config: StorybookConfig = {
+     addons: ['@ng-nomads/storybook-addon-code'],
+   };
+   ```
 
-```ts
-const config: StorybookConfig = {
-  addons: ['@ng-nomads/storybook-addon-code'],
-};
-```
+3. Add the files to a story:
 
-The addon's own "Code" panel replaces Storybook's code panel, so turn that one off in `.storybook/preview.ts`:
+   ```ts
+   export const Default: Story = {
+     parameters: { code: { html: '<my-button label="Save" />' } },
+   };
+   ```
+
+Open the story. A "Code" panel appears next to Controls, with one tab for each file and a copy button on each tab. The panel follows the controls, so a Playground story always shows the code that matches the screen.
+
+Works with Storybook 11 and any framework. For Storybook 9 or 10, use version 0.1. Made for Angular libraries, where a sample is a template, a component class and a stylesheet.
+
+## Contents
+
+- [Turn off the built-in code panel](#turn-off-the-built-in-code-panel)
+- [Story parameters](#story-parameters)
+- [Tabs on a docs page](#tabs-on-a-docs-page)
+- [API](#api)
+- [Contributing](#contributing)
+
+## Turn off the built-in code panel
+
+The "Code" panel of this addon replaces the code panel of Storybook. Turn the Storybook panel off in `.storybook/preview.ts`:
 
 ```ts
 export default {
@@ -28,7 +47,7 @@ export default {
 };
 ```
 
-## Give a story its files
+## Story parameters
 
 Set `parameters.code` on a story or a component. Any subset of the three files is fine; a tab appears only for the files present.
 
@@ -66,7 +85,7 @@ export const Playground: Story = {
 };
 ```
 
-Without `parameters.code`, the panel falls back to `parameters.docs.source.code` and shows it as HTML, so stories that already set a source snippet keep working.
+Without `parameters.code`, the panel uses `parameters.docs.sampleCode` (same shape as `parameters.code`). If that is also missing, it uses `parameters.docs.source.code` and shows it as HTML, so stories that already set a source snippet keep working. A story with none of these shows "This story has no code sample."
 
 ## Tabs on a docs page
 
@@ -85,12 +104,29 @@ With `collapsible: true` the code starts hidden; a tab opens it and the open tab
 
 ## API
 
-| Export | Where | Role |
+`parameters.code` and `parameters.docs.sampleCode` take a `CodeFiles` object or a function `(args) => CodeFiles`.
+
+| Name | Type | Meaning |
 | --- | --- | --- |
-| `parameters.code` | stories | `CodeFiles` or `(args) => CodeFiles` |
-| `CodeTabs` | `@ng-nomads/storybook-addon-code` | React component: the tabs with a copy button each |
-| `CodeFiles`, `CodeFile`, `CodeParameter` | `@ng-nomads/storybook-addon-code` | Types of the contract |
-| `withCode` | `@ng-nomads/storybook-addon-code/preview` | The decorator, registered automatically |
+| `CodeFiles.html` | `string` (optional) | Template. Shown on the HTML tab. |
+| `CodeFiles.ts` | `string` (optional) | Component class. Shown on the TS tab. |
+| `CodeFiles.scss` | `string` (optional) | Stylesheet. Shown on the SCSS tab. |
+| `CodeTabs` props `code` | `CodeFiles` | The files to show. A tab shows only for a file that is set. |
+| `CodeTabs` props `collapsible` | `boolean`, default `false` | Start with the code hidden. A tab opens it, and the open tab closes it. |
+
+Exports of `@ng-nomads/storybook-addon-code`:
+
+| Export | Kind | Role |
+| --- | --- | --- |
+| `CodeTabs`, `CodeTabsProps` | React component, type | The tabs with a copy button each. |
+| `CodeFiles`, `CodeFile`, `CodeParameter` | types | The contract of `parameters.code`. |
+| `ADDON_ID`, `PANEL_ID`, `PARAM_KEY`, `CODE_TABS` | constants | Ids, the parameter key (`'code'`) and the tab list. |
+
+Export of `@ng-nomads/storybook-addon-code/preview`: `withCode`, the decorator. Storybook registers it for you.
+
+## Contributing
+
+Source and issues: [github.com/ng-nomads/storybook-addon-code](https://github.com/ng-nomads/storybook-addon-code). Build with `npm run build`. Type check with `npm run check`.
 
 ## License
 
