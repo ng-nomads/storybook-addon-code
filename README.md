@@ -128,6 +128,11 @@ Export of `@ng-nomads/storybook-addon-code/preview`: `withCode`, the decorator. 
 
 Source and issues: [github.com/ng-nomads/storybook-addon-code](https://github.com/ng-nomads/storybook-addon-code). Build with `npm run build`. Type check with `npm run check`.
 
+## Requirements
+
+- Node 20 or later.
+- Storybook 11 and React 18 or 19 (the peer dependencies).
+
 ## License
 
 MIT
