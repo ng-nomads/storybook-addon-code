@@ -10,7 +10,7 @@
     "angular",
     "panel"
   ],
-  "homepage": "https://github.com/ng-nomads/storybook-addon-code#readme",
+  "homepage": "https://storybook-addon-code.ngnomads.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ng-nomads/storybook-addon-code.git"
