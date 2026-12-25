@@ -1,6 +1,6 @@
 {
   "name": "@ng-nomads/storybook-addon-code",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Show the HTML, TypeScript and SCSS of each Storybook story, with a copy button.",
   "keywords": [
     "storybook-addon",
