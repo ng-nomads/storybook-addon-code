@@ -4,6 +4,8 @@ A Storybook addon that shows the HTML, TS and SCSS of each story in a "Code" pan
 
 Site: [storybook-addon-code.ngnomads.dev](https://storybook-addon-code.ngnomads.dev)
 
+> **Moving to [@ng-nomads/storybook-addon-ngcode](https://storybook-addon-ngcode.ngnomads.dev).** It does everything this addon does, and for Angular stories it also makes the template and the host component from the component and its args. This addon gets bug fixes until 2027-06-30, and then it is deprecated. To move, replace the package name in `package.json` and `.storybook/main.ts`. See [Moving from storybook-addon-code](https://github.com/ng-nomads/storybook-addon-ngcode#moving-from-storybook-addon-code).
+
 ## Quick start
 
 1. Install: `npm install --save-dev @ng-nomads/storybook-addon-code`

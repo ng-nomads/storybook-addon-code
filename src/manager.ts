@@ -29,6 +29,9 @@ function CodePanel(): React.ReactElement {
 }
 
 addons.register(ADDON_ID, () => {
+  console.info(
+    '[storybook-addon-code] This addon gets fixes until 2027-06-30. Move to @ng-nomads/storybook-addon-ngcode: https://storybook-addon-ngcode.ngnomads.dev',
+  );
   addons.add(PANEL_ID, {
     type: types.PANEL,
     title: 'Code',
